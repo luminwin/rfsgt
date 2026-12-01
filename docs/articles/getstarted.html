@@ -417,16 +417,11 @@ rule directs computation to the part of the tree where the reduction is
 largest.</li>
 <li>
 <strong>Local lasso models.</strong> Each terminal node predicts
-with its own sparse polynomial, which the lasso estimates. A forest
+with its own sparse polynomial, which the lasso estimates. A forest [4] 
 therefore returns local regression coefficients for every observation
 together with its prediction.</li>
 </ul>
-<p>An SGT is a hybrid of a nonparametric and a parametric method. The
-partition of the feature space is nonparametric, as in a tree or a
-random forest [4]. Within each region of the partition the estimate is a
-sparse parametric model. The coefficients of these models show which
-variables, squares, and interactions determine the prediction near a
-given observation.</p>
+<p>SGTs are a hybrid nonparametric-parametric method. They benefit from the data adaptive nonparametric properties of tree partitions, while within each region of the partition the estimate is a sparse parametric model. The coefficients of these models encode information about the model, identifying which variables, squares, and interactions drive local prediction.</p>
 <p>SGTs give the largest gains when the regression function depends on a
 joint configuration of variables, such as an interaction or a curved
 boundary. In the benchmark experiments of [1], forests with
