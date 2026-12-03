@@ -396,12 +396,12 @@ font-size: 16px;
 regression tree (CART) [2] splits a node on one variable at a time. Such
 a tree approximates a tilted or curved boundary, or a boundary produced
 by an interaction, by many small cuts parallel to the coordinate axes.
-An SGT splits a node on a sparse score that combines several variables.
+A SGT splits a node on a sparse score that combines several variables.
 The lasso [3] estimates the score within the node, and the tree
 thresholds the score to form two daughter nodes. The boundary of one
 split can therefore be a hyperplane, an ellipse, a hyperboloid, or a
 surface defined by an interaction.</p>
-<p>Three features define the method.</p>
+<p>There are three key features to the method.</p>
 <ul>
 <li>
 <strong>Geometric cuts.</strong> The argument <code>hcut</code>
@@ -421,8 +421,8 @@ with its own sparse polynomial, which the lasso estimates. A forest [4]
 therefore returns local regression coefficients for every observation
 together with its prediction.</li>
 </ul>
-<p>SGTs are a hybrid nonparametric-parametric method. They benefit from the data adaptive nonparametric properties of tree partitions, while within each region of the partition the estimate is a sparse parametric model. The coefficients of these models encode information about the model, identifying which variables, squares, and interactions drive local prediction.</p>
-<p>SGTs give the largest gains when the regression function depends on a
+<p>SGTs are a hybrid nonparametric-parametric method. By being based on trees, they enjoy the data adaptive nonparametric properties of tree partitions, while at the same time the terminal node estimator is a sparse lasso parametric model. The latter provides a direct parametric interpretation of the data. The coefficients identify which variables, squares, and interactions drive local prediction.</p>
+<p>The largest gains for SGTs occur when the regression function depends on a
 joint configuration of variables, such as an interaction or a curved
 boundary. In the benchmark experiments of [1], forests with
 <code>hcut</code> from 3 to 5 and forests with <code>hcut</code>
@@ -609,8 +609,7 @@ small number of variables even when the dictionary is large.</p>
 <div class="section level3">
 <h3 id="best-split-first-growth">Best Split First Growth<a class="anchor" aria-label="anchor" href="#best-split-first-growth"></a>
 </h3>
-<p>The tree evaluates a candidate split by its reduction in empirical
-risk. The empirical risk of a node is the squared error of its lasso
+<p>A SGT evaluates a candidate split by its reduction in empirical risk. The empirical risk of a node is the squared error of its lasso
 model. The reduction is the squared error of the node minus the total
 squared error of the lasso models of its two daughters. At each step the
 tree compares the reductions of all current terminal nodes and splits
@@ -621,7 +620,7 @@ when the tree has no further split available.</p>
 <div class="section level3">
 <h3 id="prediction">Prediction<a class="anchor" aria-label="anchor" href="#prediction"></a>
 </h3>
-<p>The forest grows each tree on a bootstrap sample of the data. The
+<p>A forest consists of a collection of SGTs each grown on a bootstrap sample of the data. The
 cases in the sample are the inbag cases of the tree, and the remaining
 cases are out-of-bag (OOB). A terminal node predicts with the sparse
 polynomial that the lasso estimated from its inbag cases. To predict a
@@ -634,8 +633,7 @@ OOB cases of each tree give the OOB estimate of prediction error.</p>
 <h3 id="safeguards">Safeguards<a class="anchor" aria-label="anchor" href="#safeguards"></a>
 </h3>
 <p>Squares and products can be unstable in small nodes and under
-collinearity. Five safeguards control this instability, and all are on
-by default.</p>
+collinearity. Five safeguards control this instability (all five are on by default).</p>
 <ul>
 <li>
 <strong>Penalty by cross-validation.</strong> Each node selects its
